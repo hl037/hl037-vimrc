@@ -121,6 +121,7 @@ else
   Plug 'hl037/treeasy.nvim'
   Plug 'hl037/filetreeasy.nvim'
   Plug 'hl037/outlineasy.nvim'
+  Plug '~/.vim/me/gitexp.nvim'
   
   
 
@@ -156,12 +157,13 @@ else
   
   Plug 'nvim-lua/plenary.nvim'
   Plug 'nvim-telescope/telescope.nvim'
-  Plug 'nvim-telescope/telescope-fzf-native.nvim', { 'do': 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release' }
+  Plug 'nvim-telescope/telescope-fzf-native.nvim', { 'do': 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install' }
   
   " Python venv switcher
   Plug 'linux-cultist/venv-selector.nvim'
   
   Plug 'folke/trouble.nvim'
+  Plug '/home/leo/projects/skbs-lsp/skbs.nvim'
 endif
 
 Plug 'airblade/vim-rooter'
@@ -176,6 +178,8 @@ Plug 'Yggdroot/indentLine'
 Plug '~/.vim/me/maw'
 "Plug '~/.vim/me/fzf-hl037'
 Plug '~/.vim/me/hl037Helpers'
+Plug '~/projects/annotator.nvim'
+
 
 call plug#end()
 
@@ -395,6 +399,7 @@ let g:pymode_syntax_all = 1
 let g:lua_complete_omni = 1
 
 set guicursor=a:blinkon0
+
 
 "Plugin 'SirVer/ultisnips'
 let g:UltiSnipsExpandTrigger = "<tab>"

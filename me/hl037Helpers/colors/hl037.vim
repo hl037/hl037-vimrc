@@ -83,6 +83,7 @@ hi StatusLine	gui=reverse
 hi StatusLineNC gui=reverse
 hi VertSplit	gui=reverse
 hi Title	guifg=#AE00FF
+hi clear Visual
 hi Visual	gui=reverse
 hi WarningMsg	guifg=#C00000
 hi WildMenu	guifg=#040404 guibg=#C0C000

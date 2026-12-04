@@ -343,8 +343,8 @@ function M.telescope_projects()
   local custom_sorter = sorters.new({
     scoring_function = function(_, prompt, line, entry)
       if prompt == "" then
-        -- No search, use original index
-        return -entry.value.index
+        -- No search: most recently used project first (score 0)
+        return #ordered_projects - entry.value.index
       else
         -- active research, use default search
         return sorters.get_fzy_sorter().scoring_function(_, prompt, line)

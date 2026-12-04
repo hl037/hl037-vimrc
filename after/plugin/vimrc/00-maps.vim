@@ -274,29 +274,6 @@ vmap <special> <c-;> A;<esc>
 " When you press gv you vimgrep after the selected text
 vnoremap <silent> gv :call VisualSelection('gv')<CR>
 
-" When you press <leader>r you can search and replace the selected text
-" NOTE : replaced by lsp.
-" vnoremap <silent> <leader><leader>r :call VisualSelection('replace')<CR>
-" vnoremap <silent> <leader><leader>s :call VisualSelection('sub')<CR>
-" vnoremap <silent> <leader><leader>n :call VisualSelection('normal')<CR>
-
-" Do :help cope if you are unsure what cope is. It's super useful!
-"
-" When you search with vimgrep, display your results in cope by doing:
-"   <leader>cc
-"
-" To go to the next search result do:
-"   <leader>n
-"
-" To go to the previous search results do:
-"   <leader>p
-"
-" map <leader>cc :botright cope<cr>
-" map <leader>co ggVGy:tabnew<cr>:set syntax=qf<cr>pgg
-map <leader>n :cn<cr>
-map <leader>N :cp<cr>
-
-
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Spell checking
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -418,3 +395,16 @@ nmap <leader>gs <cmd>Telescope lsp_dynamic_workspace_symbols<cr>
 nmap <leader>gy <cmd>Telescope lsp_implementations<cr>
 nmap <leader>gt <cmd>Telescope lsp_lsp_type_definitions<cr>
 nmap <leader>ss <cmd>Telescope spell_suggest<cr>
+
+
+nnoremap <silent> <leader>nn :lua require('annotator.actions').create(0)<CR>
+xnoremap <silent> <leader>nn <Esc><Cmd>lua require('annotator.actions').create_visual()<CR>
+
+nnoremap <silent> <leader>nk :lua require('annotator.actions').extend_forward(0)<CR>
+nnoremap <silent> <leader>nj :lua require('annotator.actions').extend_backward(0)<CR>
+nnoremap <silent> <leader>nK :lua require('annotator.actions').shrink_forward(0)<CR>
+nnoremap <silent> <leader>nJ :lua require('annotator.actions').shrink_backward(0)<CR>
+nnoremap <silent> <leader>ne :lua require('annotator.actions').edit_comment(0)<CR>
+nnoremap <silent> <leader>nd :lua require('annotator.actions').delete(0)<CR>
+
+

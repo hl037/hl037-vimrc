@@ -382,6 +382,8 @@ end
 
 vim.lsp.inlay_hint.enable(true, { 0 })
 
+require('skbs').setup({ lsp = {}, treesitter = { source = '/home/leo/projects/skbs-lsp/tree-sitter-skbs', inject_python = true }, })
+
 
 -- map display diagnosis
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = "Show diagnosis in float" })
@@ -524,3 +526,20 @@ require("outlineasy").setup({
   icons = false,     -- false = no nerd-font icons (symbol kinds + file types)
 })
 
+
+require("annotator").setup({
+  -- shortcuts double as the getchar-prompt keys when creating via <leader><leader>a
+  type_menu_style = "getchar",
+
+  types = {
+    reviewed   = { hl = { bg = "#14331a" }, shortcut = "r" }, -- dark green, not exported
+    to_change  = { hl = { bg = "#3a1414" }, shortcut = "c" }, -- dark red, exported
+    question   = { hl = { bg = "#3a1f38" }, shortcut = "q" }, -- dark mauve, exported
+    processing = { hl = { bg = "#3a3300" }, shortcut = "p" }, -- dark yellow, not exported
+    good       = { hl = { bg = "#142a4a" }, shortcut = "g" }, -- dark blue, exported
+  },
+
+  store = {
+    export_types = { "to_change", "question", "good" }, -- reviewed/processing excluded
+  },
+})

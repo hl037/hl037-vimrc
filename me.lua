@@ -181,6 +181,7 @@ vim.api.nvim_create_autocmd("User", {
 vim.api.nvim_create_autocmd("User", {
  pattern = "ProjectChanged",
  callback = function()
+   require("filetreeasy").set_root(vim.fn.getcwd())
    vim.cmd("FileTreeOpen")
    if file_exists('./.nvim/rc') then
      vim.cmd('source ./.nvim/rc')
