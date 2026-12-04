@@ -306,13 +306,12 @@ local json_previewer = previewers.new_buffer_previewer({
   end,
 })
 
+local function search_root()
+  return require'filetreeasy'.main_root() or vim.fn.getcwd()
+end
+
 vim.api.nvim_create_user_command("TelescopeRG", function(opts)
-  local path = nil
-  require'filetreeasy.views'.each(function(v)
-    if path == nil then
-      path = v.tree.root.children[2].path
-    end
-  end)
+  local path = search_root()
   local args = parse_args(opts)
   pickers.new({}, {
     prompt_title = "rg " .. opts.args,
@@ -354,11 +353,7 @@ local fast_previewer = previewers.new_buffer_previewer({
 })
 
 vim.api.nvim_create_user_command("TelescopeRGfast", function(opts)
-  require'filetreeasy.views'.each(function(v)
-    if path == nil then
-      path = v.tree.root.children[2].path
-    end
-  end)
+  local path = search_root()
   local args = parse_args(opts)
   pickers.new({}, {
     prompt_title = "rg (fast) " .. opts.args,

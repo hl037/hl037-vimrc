@@ -518,6 +518,8 @@ require("filetreeasy").setup({
   },
 })
 
+require("gitexp-filetreeasy-adapter").setup()
+
 
 require("outlineasy").setup({
   scope = "file",   -- default scope: "file" | "module" | "all"

@@ -45,7 +45,7 @@ local migrate_steps = {
 
 local function migrate(_projects)
   local version = _projects.version or 0
-  migrated = (version < #migrate_steps)
+  local migrated = (version < #migrate_steps)
   while version < #migrate_steps do
     _projects = migrate_steps[version + 1](_projects)
     version = _projects.version
@@ -92,8 +92,10 @@ local function load_projects()
     local content = file:read('*all')
     file:close()
     local success, data = pcall(vim.json.decode, content)
+    local migrated = false
     if success and type(data) == 'table' then
-      local migrated_data, migrated = migrate(data)
+      local migrated_data
+      migrated_data, migrated = migrate(data)
       projects = {}
       ordered_projects = {}
       for _, p in ipairs(migrated_data.projects) do
@@ -262,18 +264,18 @@ function M.switch_to_project(project_path)
 
   save_projects()
 
-  for _, f in ipairs(cleanups) do
-    f()
-  end
-
-  scope:clean()
-
-  if M.config.on_project_change then
+  if M.config.on_before_project_change then
     local allow_continue = M.config.on_before_project_change(project_path)
     if allow_continue == false then
       return
     end
   end
+
+  for _, f in ipairs(cleanups) do
+    f()
+  end
+
+  scope:clean()
   
   -- Trigger autocmd DirChanged
   vim.api.nvim_exec_autocmds('User', { pattern = 'BeforeProjectChanged' })

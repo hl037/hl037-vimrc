@@ -121,7 +121,8 @@ else
   Plug 'hl037/treeasy.nvim'
   Plug 'hl037/filetreeasy.nvim'
   Plug 'hl037/outlineasy.nvim'
-  Plug '~/.vim/me/gitexp.nvim'
+  Plug 'hl037/gitexp.nvim'
+  Plug 'hl037/gitexp-filetreeasy-adapter.nvim'
   
   
 
