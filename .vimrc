@@ -123,6 +123,7 @@ else
   Plug 'hl037/outlineasy.nvim'
   Plug 'hl037/gitexp.nvim'
   Plug 'hl037/gitexp-filetreeasy-adapter.nvim'
+  Plug 'hl037/annotator.nvim'
   
   
 
@@ -179,7 +180,6 @@ Plug 'Yggdroot/indentLine'
 Plug '~/.vim/me/maw'
 "Plug '~/.vim/me/fzf-hl037'
 Plug '~/.vim/me/hl037Helpers'
-Plug '~/projects/annotator.nvim'
 
 
 call plug#end()
