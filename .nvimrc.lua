@@ -382,7 +382,7 @@ end
 
 vim.lsp.inlay_hint.enable(true, { 0 })
 
-require('skbs').setup({ lsp = {}, treesitter = { source = '/home/leo/projects/skbs-lsp/tree-sitter-skbs', inject_python = true }, })
+-- require('skbs').setup({ lsp = {}, treesitter = { source = '/home/leo/projects/skbs-lsp/tree-sitter-skbs', inject_python = true }, })
 
 
 -- map display diagnosis

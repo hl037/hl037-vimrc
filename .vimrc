@@ -165,7 +165,7 @@ else
   Plug 'linux-cultist/venv-selector.nvim'
   
   Plug 'folke/trouble.nvim'
-  Plug '/home/leo/projects/skbs-lsp/skbs.nvim'
+  " Plug '/home/leo/projects/skbs-lsp/skbs.nvim'
 endif
 
 Plug 'airblade/vim-rooter'
